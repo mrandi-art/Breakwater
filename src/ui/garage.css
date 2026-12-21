@@ -1,0 +1,103 @@
+#pauseMenu #garageRoute{display:flex;width:100%;align-items:center;gap:.74em;margin-top:.57em;text-align:left;color:#a1ebec}
+#garageRoute span{background:#92dfe7;color:#10242e;width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:50%;font-weight:870}
+#motorWorks{
+  --ice:#99eae7;--navy:#0d2128;--rust:#f9654a;
+  position:fixed;inset:0;pointer-events:none;
+  font:550 clamp(14px,1.12vw,19px)/1.25 "Archivo Variable",sans-serif;
+  background:linear-gradient(90deg,#07181d8a,transparent 52%),linear-gradient(0deg,#0814198c,transparent 14%,transparent 87%,#0814194f)
+}
+#motorWorks button{pointer-events:auto}
+#servicePanel{
+  position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);
+  width:clamp(288px,27.6vw,416px);max-height:91dvh;overflow:auto;padding:0;pointer-events:auto;
+  background:#0c1d23f2;box-shadow:0 9px 42px #0005;border-bottom:3px solid var(--ice);
+  scrollbar-color:#638e93 transparent;scrollbar-width:thin
+}
+#servicePanel header{position:relative;overflow:hidden;background:#11787c;display:flex;flex-direction:column;gap:0;padding:.19em 0 .71em;isolation:isolate}
+#servicePanel header div{position:absolute;width:115%;height:.28em;top:43%;left:-6%;box-shadow:0 .43em var(--rust),0 .56em var(--rust),0 .99em var(--paper);background:var(--paper);transform:rotate(-8deg);z-index:-1}
+#servicePanel header b{font:400 4.6em/.98 Yellowtail,cursive;transform:rotate(-5deg);color:#fff2d7;letter-spacing:-.02em;text-shadow:1px 3px #113f47;-webkit-text-stroke:.1em #11787c;paint-order:stroke fill}
+#servicePanel header span{font:700 .94em "Barlow Condensed";letter-spacing:.34em;padding-left:.47em}
+#servicePanel section{padding:1.1em 1.3em .74em}
+#bayHeading,#bayOffer,#bayTabs{display:flex;align-items:center;justify-content:space-between;gap:.44em}
+#bayHeading strong,#bayOffer strong{font:italic 700 1.73em/1.1 "Barlow Condensed";text-transform:uppercase}
+#bayCondition{color:#bed0d2;font:560 .78em/1.3 "Archivo Variable";text-align:right}
+#bayTabs{margin:.91em 0 1.45em;gap:.2em;background:#0003}
+#bayTabs button{padding:.64em .56em;font:710 .91em "Archivo Variable";color:#c3d4d9;flex:1;box-shadow:inset 0 -2px #e2e8ec25;white-space:nowrap}
+#bayTabs button[aria-pressed="true"]{color:var(--ice);background:#98eff614;box-shadow:inset 0 -2px var(--ice)}
+#bayTabs button:hover,#bayExit:hover{background:#335660}
+#bayChoices{margin-bottom:1.38em}
+#bayChoices.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:.72em;align-items:center}
+.swatches button{aspect-ratio:1;position:relative;border-radius:50%;border:2px solid #b3cad031;background:radial-gradient(ellipse at 45% 16%,#fffffff2 0%,#ffffff45 21%,transparent 49%,#0004 63%,#0002 80%),var(--swatch);box-shadow:0 3px 4px #0007}
+.swatches button::after{content:'';position:absolute;inset:-.37em;border-radius:50%;border:2px solid transparent}
+.swatches button[aria-pressed="true"]::after{border-color:var(--paper)}
+.swatches button:hover{filter:brightness(1.16)}
+#bayPrice{color:var(--gold);font-size:1.06em;font-weight:790}
+#bayDetail{font-size:.87em;color:#bed0d2;min-height:2.5em;margin:.18em 0 .64em}
+#bayBuy{display:block;font-weight:830;background:var(--ice);color:var(--navy);width:100%;padding:.81em .7em;border-radius:.2em}
+#bayBuy:hover{background:#ccfff7}
+#bayBuy:disabled{background:#324147;color:#cbd6d8;cursor:default}
+#bayReceipt{font-size:.84em;min-height:1.28em;margin-top:.68em;text-align:center;color:var(--gold);font-weight:670}
+#bayRight{position:absolute;top:var(--pad);right:var(--pad);display:flex;gap:1em;align-items:center}
+#bayCash{font:italic 700 1.97em "Barlow Condensed";text-shadow:0 1px 4px #000a}
+#bayExit{display:flex;align-items:center;gap:.66em;padding:.61em 1em;background:#0a1c23e8;font-weight:690;border-radius:.22em}
+#bayExit span{font:500 1.3em/1 "Archivo Variable";color:var(--ice)}
+#bayHelp{position:absolute;right:var(--pad);bottom:var(--pad);white-space:pre-wrap;font-size:.83em;font-weight:640;text-shadow:0 0 5px #000,0 1px 2px #000}
+@media (max-height:560px),(max-width:900px){#motorWorks{font-size:13px}#servicePanel{width:min(35vw,285px)}#servicePanel header b{font-size:3.3em}#servicePanel section{padding:.8em 1.19em .35em}#bayDetail{min-height:1em}#bayChoices{margin-bottom:1em}#bayTabs{margin:.7em 0 1em}#bayHelp{max-width:54vw;text-align:right}}
+@media (max-height:455px) and (min-aspect-ratio:1/1){#servicePanel header{display:none}#bayReceipt:empty{display:none}#servicePanel section{padding-bottom:.74em}#bayHeading strong,#bayOffer strong{font-size:1.33em}#bayTabs button{padding:.38em .35em}#bayChoices.swatches{gap:.7em}#bayBuy{padding:.65em}#bayHelp{bottom:10px}}
+@media (max-aspect-ratio:999/1000){
+  #motorWorks{background:linear-gradient(0deg,#061619ab 10%,transparent 75%,#111a2099)}
+  #servicePanel{left:50%;top:auto;bottom:max(8px,env(safe-area-inset-bottom));width:min(93%,425px);max-height:49dvh;transform:translateX(-50%);font-size:clamp(13px,1.8dvh,16px)}
+  #servicePanel header{display:none}
+  #servicePanel section{padding:1.2em 1.46em .63em}
+  #bayChoices.swatches{max-width:23em;margin:1.26em auto;gap:.87em}
+  #bayHelp{display:none}#bayRight{left:var(--pad);justify-content:space-between}
+  #bayRight::before{content:"Marlin";font:400 2.39em Yellowtail,cursive;color:#fff2d7;margin-right:auto;transform:rotate(-6deg);text-shadow:1px 2px #08373e}
+  #bayDetail{min-height:1em}#bayBuy{min-height:42px}#bayTabs button{min-height:36px}
+}
+@media (max-width:365px){#bayRight{gap:.5em;font-size:12px}#servicePanel section{padding:.83em 1.14em .44em}}
+
+#bayTabs button{padding-inline:.24em}
+.catalogue #bayTabs{margin-bottom:.73em}
+.catalogue #bayChoices{display:flex;flex-direction:column;gap:2px;margin-bottom:.8em}
+.catalogue #bayChoices button{display:flex;justify-content:space-between;gap:5px;align-items:center;text-align:left;background:#eafaff0e;padding:.55em .69em;font-size:.875em;font-weight:650}
+.catalogue #bayChoices button b{color:#bdcdd0;font-weight:560;font-size:.94em}
+.catalogue #bayChoices button:hover{background:#234048}
+.catalogue #bayChoices button[aria-pressed="true"]{color:#efffff;background:#1e535d;box-shadow:inset 3px 0 var(--ice)}
+.catalogue #bayChoices button[aria-pressed="true"] b{color:var(--ice)}
+#bayRatings{display:flex;gap:.85em;margin-bottom:1em}
+#bayRatings span{flex:1;display:grid;gap:.31em;font:700 .79em "Archivo Variable";color:#d2e8e6}
+#bayRatings i{height:.43em;background:linear-gradient(90deg,#f8e8d3 0 var(--base),var(--change) var(--base) var(--tip),#ffffff2e var(--tip))}
+@media (max-height:675px),(max-aspect-ratio:999/1000){
+  .catalogue #bayChoices button{padding:.45em .61em}
+  .catalogue #bayChoices{margin-bottom:.68em}
+  .catalogue #bayTabs{margin:.51em 0}
+  .catalogue #bayDetail{min-height:1em}
+  #bayRatings{margin-bottom:.63em}
+}
+@media (max-height:505px),(max-aspect-ratio:999/1000) and (max-height:857px){
+  #bayRatings{display:none}
+  .catalogue #bayChoices button{padding:.4em .66em}
+  #servicePanel.catalogue section{padding:.67em 1.07em}
+  .catalogue #bayHeading strong,.catalogue #bayOffer strong{font-size:1.36em}
+  .catalogue #bayReceipt:empty{display:none}
+}
+@media (max-height:378px),(max-aspect-ratio:999/1000) and (max-height:746px){
+  .catalogue #bayHeading{display:none}
+  .catalogue #bayTabs{margin-top:0}
+  .catalogue #bayDetail{font-size:.81em}
+}
+
+/* The model list gives up space before the price, buy button or receipt. */
+#servicePanel.showroom{display:flex;flex-direction:column}
+.showroom header,.showroom section>*{flex-shrink:0}
+.showroom section{display:flex;flex-direction:column;min-height:0}
+.showroom #bayChoices{
+  position:relative;flex-shrink:1;min-height:3.6em;overflow-y:auto;touch-action:pan-y;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#638e93 #07181d
+}
+.showroom #bayChoices button{flex:none;min-height:2.2em}
+@media (pointer:coarse){.showroom #bayChoices button{min-height:36px}}
+@media (max-height:345px) and (min-aspect-ratio:1/1), (max-aspect-ratio:999/1000) and (max-height:620px){
+  .showroom #bayDetail{display:none}
+  .showroom #bayReceipt{margin-top:.28em}
+}

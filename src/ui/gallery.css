@@ -1,0 +1,68 @@
+#pauseMenu #arcadeRoute{display:flex;width:100%;align-items:center;gap:.74em;margin-top:.57em;text-align:left;color:#ffb2cc}
+#arcadeRoute span{background:#ff94b4;color:#1a1936;width:1.6em;height:1.6em;display:grid;flex:none;place-items:center;border-radius:50%}
+#interface.inArcade>:not(#arcade){display:none}
+#arcade{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;touch-action:none;
+  background:
+    repeating-linear-gradient(119deg,#070e2512 0px 3px,transparent 3px 6px),
+    radial-gradient(ellipse at 85% 96%,#61325388,transparent 52%),
+    radial-gradient(ellipse at 6% 6%,#15626e77,transparent 53%),#100f29;
+  color:#fff6dc;font-variant-numeric:tabular-nums;text-shadow:none
+}
+.cabinet{position:relative;width:min(92vw,129dvh);container-type:inline-size}
+.cabinet::before,.cabinet::after{
+  content:'';position:absolute;top:18%;height:65%;width:5px;left:-2.1%;
+  background:radial-gradient(circle,#affeef 1.55px,transparent 2.45px) center 0/5px clamp(12px,2.85vh,30px) repeat-y;
+  filter:drop-shadow(0 0 6px #6dffdd)
+}
+.cabinet::after{left:auto;right:-2.1%;background-image:radial-gradient(circle,#ff94b4 1.55px,transparent 2.45px);filter:drop-shadow(0 0 6px #ff5080)}
+.arcadeTop,.arcadeLine,.arcadeControls{display:flex;align-items:center;justify-content:space-between}
+.arcadeTop{padding:0 1.3cqw 2cqw;gap:4cqw}
+.arcadeLogo{font:400 6.3cqw/.98 Yellowtail;color:#fffadb;text-shadow:.04em .05em #ff5880,0 0 .46em #ff68828c;white-space:nowrap;text-align:center;transform:rotate(-3deg)}
+.arcadeTop small,.arcadeSplash small{display:block;color:#8eefe1;font:700 max(11px,1.76cqw)/1.14 "Barlow Condensed";text-transform:uppercase;letter-spacing:.16em}
+.arcadeLogo small{font-size:max(9px,1.33cqw);margin-top:.55cqw;letter-spacing:.32em;text-shadow:0 0 .69em #59ddca90}
+.arcadeLine{flex:1;justify-content:space-around;line-height:1}
+.arcadeLine>div{text-align:center;width:33.33%;border-left:1px solid #e7eaff42}
+.arcadeLine b{display:block;font:italic 900 4.9cqw/.99 "Barlow Condensed";white-space:pre}
+#arcadeScore{color:#ffda7a}
+#arcadeChain,#arcadeClock.low{color:#ff94b4}
+.arcadeGlass{
+  position:relative;aspect-ratio:960/500;border-radius:1.32cqw;
+  box-shadow:0 0 0 .35cqw #0c0e24,0 0 0 .55cqw #c89a69,0 0 0 1.1cqw #251d36,0 0 0 1.24cqw #ffc68742,0 1cqw 2cqw #0508198f;
+  overflow:hidden;background:#110e26
+}
+#arcadeBoard{display:block;width:100%;height:100%;cursor:none;touch-action:none}
+.arcadeGlass::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 1.7cqw #080c2699;background:repeating-linear-gradient(#10082709 0px 1px,transparent 1px 3px)}
+.arcadeChainTime{position:absolute;bottom:0;left:0;right:0;height:1.02cqw;background:#160d30}
+.arcadeChainTime i{display:block;height:100%;transform-origin:left;background:linear-gradient(90deg,#ff5485,#ffceb0);box-shadow:0 0 1cqw #ff6a91}
+.arcadeControls{padding:2.7cqw .2cqw 0;gap:1cqw;font-size:max(11px,1.72cqw);text-align:center;font-weight:580;color:#e2dbef}
+#arcade button{white-space:pre;font-weight:720}
+.arcadeControls button{border:1px solid #ebecff48;border-radius:1.1cqw;min-width:14cqw;background:#192039bf;color:#fff7eb;padding:.8em 1.12em;min-height:36px}
+.arcadeControls button:hover{background:#414362}
+.arcadeSplash{
+  text-align:center;position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:1.5cqw;
+  background:radial-gradient(ellipse at center,#141029f9,#191538df 46%,#10123c77 105%)
+}
+.arcadeSplash strong{font:italic 900 14cqw/.88 "Barlow Condensed";text-shadow:.29cqw .42cqw #e14575;color:#ffebae}
+.arcadeSplash small{font-size:max(12px,2.66cqw)}
+.arcadeSplash p{margin:1.3cqw 0 0;font-weight:660;font-size:max(11px,2.32cqw);white-space:pre}
+#arcadeReplay{margin-top:1.33cqw;border-radius:.48em;background:#7bf8d8;color:#101631;padding:.73em 1.47em;font-size:max(13px,2.2cqw);box-shadow:0 .24em #16849a}
+#arcadeReplay:hover{background:#c3fff0}
+@media(max-height:420px) and (orientation:landscape){
+  .cabinet{width:min(91vw,125dvh)}
+  .arcadeControls button{min-height:32px;padding:.58em .81em}
+}
+@media(max-aspect-ratio:4/5){
+  .arcadeTop,.arcadeControls{flex-direction:column;gap:5cqw}
+  .arcadeTop{padding-bottom:5cqw}
+  .arcadeLogo{font-size:min(14cqw,10dvh)}
+  .arcadeLogo small{font-size:2.8cqw}
+  .arcadeLine{width:100%}
+  .arcadeLine>div:first-child{border-left:none}
+  .arcadeLine b{font-size:8cqw}
+  .arcadeLine small{font-size:3.4cqw}
+  .arcadeControls{padding-top:5cqw;display:grid;grid-template-columns:1fr 1fr;gap:4cqw;font-size:3.72cqw}
+  .arcadeControls span{order:-1;grid-column:1/-1}
+  .arcadeControls button{border-radius:2cqw;min-height:42px}
+  .cabinet::before,.cabinet::after{display:none}
+}

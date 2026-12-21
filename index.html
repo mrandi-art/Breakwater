@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no"/>
+    <meta name="theme-color" content="#0b161a"/>
+    <title>Breakwater — Sunport</title>
+    <link rel="icon" href="./logo.svg" />
+    <style>html,body{margin:0;background:#0b161a;color:white;overflow:hidden}#splash{position:fixed;inset:0;display:grid;place-items:center;z-index:20}</style>
+  </head>
+  <body>
+    <canvas id="world" aria-label="Breakwater, a 3D open-world game. Press Escape to pause and see controls." tabindex="0"></canvas>
+    <div id="interface">
+      <div id="vignette"></div>
+      <div id="damage"></div>
+      <div id="nav" class="glass">
+        <svg id="navArrow" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 31V6M8 16L18 6L28 16" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <div><div id="destination">Sunstop Market</div><div id="routeLength"></div></div>
+      </div>
+      <div id="info"><div id="money"></div><div id="heat"></div><div id="chase" hidden><span id="responseName"></span><span id="pursuitStatus"></span><div><i id="pursuitProgress"></i></div></div></div>
+      <div id="message"><strong></strong><span></span></div>
+      <div id="objective" hidden></div>
+      <section id="work" hidden>
+        <div><b id="jobTitle"></b><time id="jobTime"></time></div>
+        <div id="directive"></div>
+        <small id="secondary"></small>
+        <div id="fare" hidden>
+          <div><span id="rating"><span id="stars"></span><i id="lostStars"></i></span><strong id="fareTotal"></strong></div>
+          <div id="comfort"><i></i></div>
+          <small id="fareDetail"></small>
+        </div>
+      </section>
+      <section id="race" hidden>
+        <div id="raceTiming" class="glass">
+          <div><strong id="racePlace">4</strong><span>/ 4</span></div>
+          <div><small id="raceName">TWIN BRIDGES</small><time id="raceTime"></time></div>
+          <div id="raceProgress"><i></i></div>
+        </div>
+        <div id="raceGates"></div>
+        <div id="raceRoute" class="glass">
+          <svg viewBox="0 0 32 32"><path d="M6 28V18Q6 11 13 11H27M20 4L27 11L20 18"/></svg>
+          <span></span><kbd id="raceKey" hidden></kbd>
+        </div>
+        <div id="raceCount"><b></b><div><i></i><i></i><i></i></div></div>
+        <div id="raceTip"></div>
+        <div id="raceNames"><span></span><span></span><span></span></div>
+      </section>
+      <div id="subtitle" hidden><b id="speaker"></b> <span id="line"></span></div>
+      <div id="deck" hidden>
+        <div><b>SIDE B</b><time id="tapeTime"></time></div>
+        <canvas id="dial" width="480" height="480"></canvas>
+        <strong id="beatCaption">Match the beat</strong>
+        <p>Tap <kbd id="beatKey">E</kbd> inside the green arc</p>
+        <small><kbd id="skipKey">X</kbd> Skip bonus</small>
+      </div>
+      <div id="bottomLeft">
+        <button id="radar" aria-label="Open city map"><canvas id="mini"></canvas></button>
+        <div id="vitals"><i id="health"></i><i id="condition"></i></div>
+        <div id="street"></div>
+      </div>
+      <div id="instruments" hidden>
+        <div><strong id="airPhase"></strong><b id="airPad"></b></div>
+        <div class="airspeed"><span><i id="airAlt"></i> m <small>ALT</small></span><span id="airClimb"></span></div>
+        <div id="airHint"></div>
+      </div>
+      <div id="surfStatus" hidden></div>
+      <div id="cluster"><div id="speed"><b id="mph">0</b><div><em id="gear">N</em><small>MPH</small></div></div>
+        <div id="revs"><i></i></div><div id="carName">Solstice S8</div>
+      </div>
+      <div id="prompt"></div>
+      <div id="hints"></div>
+      <div id="touch">
+        <div id="stick"><i></i></div>
+        <button data-bind="KeyE" id="use" hidden>Use</button>
+        <button data-bind="KeyX" id="skip" hidden>Skip</button>
+        <button data-bind="KeyF" id="enter">Exit</button>
+        <button data-bind="Space" id="brake">Brake</button>
+        <button data-bind="KeyW" id="gas">Go</button>
+        <button data-bind="KeyS" id="reverse">Rev</button>
+        <button data-bind="ShiftLeft" id="sprint">Run</button>
+        <button id="aimTouch" aria-pressed="false" hidden>Aim</button>
+        <button id="fireTouch" data-bind="TouchFire" hidden>Fire</button>
+        <button data-bind="KeyB" id="rearView" aria-label="Hold mirror to look back" hidden></button>
+        <button data-bind="KeyC" id="cameraMode" aria-label="Change camera">
+          <svg viewBox="0 0 28 28" width="64%" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 8H8L10 5H18L20 8H26V23H2Z"/><circle cx="14" cy="15" r="4.5"/></svg>
+        </button>
+        <button id="pause" aria-label="Pause"><svg width="55%" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2h4v16H4zm8 0h4v16h-4z"/></svg></button>
+      </div>
+    </div>
+    <section id="motorWorks" aria-label="Marlin Motor Works" hidden>
+      <aside id="servicePanel">
+        <header><div aria-hidden="true"></div><b>Marlin</b><span>MOTOR WORKS</span></header>
+        <section>
+          <div id="bayHeading"><strong id="bayModel"></strong><span id="bayCondition"></span></div>
+          <nav id="bayTabs" aria-label="Workshop departments"></nav>
+          <div id="bayChoices"></div>
+          <div id="bayRatings"></div>
+          <div id="bayOffer"><strong id="bayTitle"></strong><span id="bayPrice"></span></div>
+          <div id="bayDetail"></div>
+          <button id="bayBuy"></button>
+          <div id="bayReceipt" role="status"></div>
+        </section>
+      </aside>
+      <div id="bayRight"><b id="bayCash"></b><button id="bayExit">Leave shop <span>×</span></button></div>
+      <div id="bayHelp"></div>
+    </section>
+    <section id="pauseMenu" hidden>
+      <header><img src="./logo.svg" alt=""/><b>BREAKWATER</b><span id="stamp"></span><button id="resume">Resume &nbsp; ▶</button></header>
+      <div class="menuContent">
+        <div class="mapWrap">
+          <canvas id="chart" aria-label="Sunport map. Zoom with plus and minus. Pan with arrow keys. Home toggles your location."></canvas>
+          <div id="chartTools" role="group" aria-label="Map controls">
+            <button id="chartOut" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <button id="chartIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+            <button id="chartHome" aria-label="Zoom to your position">
+              <svg class="locate" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.8"/><path d="M12 1v3M23 12h-3M1 12h3M12 23v-3"/></svg>
+              <svg class="world" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M16 21h5v-5"/></svg>
+            </button>
+          </div>
+          <span class="mapHelp" id="mapHelp">Tap a street or icon to set your route</span>
+          <span id="chartTip" hidden></span>
+        </div>
+        <aside>
+          <h1>Sunport</h1>
+          <p id="where"></p>
+          <div class="buttonRow"><button id="clearRoute">Clear route</button><button id="tow">Recover</button></div>
+          <button id="garageRoute"><span>M</span> Marlin Motor Works</button>
+          <div id="bikeRoutes" class="buttonRow" aria-label="Find a motorcycle"></div>
+          <button id="surfRoute" title="Route to the closest surfboard flag">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14C9 14 9 1 19 7C11 8 17 17 22 14M2 18Q5 20 8 18T14 18T22 18"/></svg>
+            <span>Skimmer</span><small id="surfBeach"></small>
+          </button>
+          <section id="flightRoutes" aria-label="Sunport Air">
+            <button id="aircraft" title="Route to the helicopter"><span>H</span> Aster H4 <small>Helicopter</small></button>
+            <div id="airfields"></div>
+          </section>
+          <button id="yardRoute"><span>P</span> Pomelo Yard · Fruit Market</button>
+          <button id="orlaRoute"><span>O</span> Hotel Orla · Downtown</button>
+          <section id="workList"><h2>Jobs</h2><div id="jobs"></div></section>
+          <h2>Controls</h2>
+          <div id="guide"></div>
+          <h2>Audio</h2>
+          <div class="buttonRow"><button id="mute">Sound</button><button id="station">Radio</button></div>
+          <label>Master<input id="volume" type="range" min="0" max="100" step="2"/></label>
+          <label>Radio<input id="music" type="range" min="0" max="100" step="2"/></label>
+          <label>Sirens<input id="sirens" type="range" min="0" max="100" step="2"/></label>
+          <h2>City</h2>
+          <div id="citySettings" class="buttonRow">
+            <button id="day" title="Next time of day (N)" aria-keyshortcuts="N">Time of day</button>
+            <button id="gameSpeed" title="Toggle 10× game speed (O)" aria-keyshortcuts="O" aria-pressed="false">Speed · 1×</button>
+            <button id="weather">Rain</button>
+            <button id="quality">Graphics</button>
+          </div>
+          <section id="saves">
+            <h2>Progress</h2>
+            <p id="lifetime"></p>
+            <div class="buttonRow"><button id="save">Save</button><button id="export">Export</button><button id="import">Import</button></div>
+            <input type="file" accept="application/json,.json" id="loadFile" hidden>
+            <p id="saveState" role="status"></p>
+            <div id="verifySave" hidden>
+              <p id="proposal"></p>
+              <div class="buttonRow"><button id="cancelLoad">Cancel</button><button id="confirmLoad">Use save</button></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <div id="splash">
+      <div><img src="./logo.svg" alt=""/><h1>BREAKWATER</h1><span>S U N P O R T</span><div id="loadTrack"><i></i></div><small id="status">Opening the coast…</small></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

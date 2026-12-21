@@ -1,0 +1,37 @@
+#flightRoutes{margin-top:.57em}
+#flightRoutes button{border-left:.21em solid #ffc474;text-align:left}
+#flightRoutes #aircraft{display:flex;align-items:center;gap:.68em;width:100%}
+#flightRoutes #aircraft small{color:#c3d6dc;margin-left:auto}
+#aircraft span{display:inline-grid;width:1.42em;height:1.42em;border-radius:50%;place-items:center;font-weight:830;background:#ffc474;color:#142633}
+#airfields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.51em;margin-top:.56em}
+#airfields span{display:block;font-size:.82em;color:#ffc474;margin-bottom:.18em}
+#airfields button{font-size:.83em;padding:.65em .87em}
+#flightRoutes button.tracked{border-color:var(--gold);color:var(--gold)}
+#instruments{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 8.55em);min-width:13.2em;font-size:.92em;font-weight:670;padding:.66em 1em .71em;border:1px solid #f7fbff30;border-radius:.59em;line-height:1.25;font-variant-numeric:tabular-nums;background:linear-gradient(112deg,#0c1b21de,#122731bf);text-shadow:none}
+#instruments>div{display:flex;align-items:baseline;gap:1em;justify-content:space-between}
+#airPhase{font-weight:800;color:#99ebdb}
+#airPad{font-size:.85em;color:#ffd18a}
+#instruments.warn #airPhase{color:#ff9678}
+#instruments.assist #airPhase{color:#97deff}
+#instruments i{font:italic 700 2.22em/1.24 "Barlow Condensed",sans-serif}
+#instruments small{font-size:.69em;color:#c2dbdd}
+#airHint{font-size:.83em;white-space:pre;letter-spacing:.015em;color:#d0dedf;border-top:1px solid #faffff2b;margin-top:.3em;padding-top:.46em}
+@media(pointer:coarse),(max-width:720px){
+  #interface:is(.flying,.surfing) #gas{right:1.25em;bottom:4.88em}
+  #interface:is(.flying,.surfing) #reverse{right:1.72em;bottom:.62em}
+  #interface:is(.flying,.surfing) #enter{right:4.8em;bottom:9.75em}
+  #interface:is(.flying,.surfing) #brake{right:6.55em;bottom:5.2em;background:#114f66b8}
+  #interface:is(.flying,.surfing) #sprint{right:6.55em;bottom:.91em;background:#114f66b8}
+  #interface:is(.flying,.surfing) #cluster{right:calc(var(--ui)*13.2);bottom:.73em}
+  #instruments{bottom:1.6em;right:calc(var(--ui)*21.45);font-size:.81em}
+}
+@media(max-aspect-ratio:4/5),(max-width:530px){
+  #interface:is(.flying,.surfing) #cluster{right:1.65em;bottom:20.7em}
+  #instruments{bottom:18.38em;right:10.5em;font-size:.8em}
+  #interface:is(.flying,.surfing) #nav{max-width:calc(100% - 11em - 104px);padding-right:.5em}
+}
+@media(max-width:530px) and (orientation:landscape){
+  #interface:is(.flying,.surfing) #cluster{right:13.4em;bottom:.7em}
+  #instruments{right:22em;bottom:1.1em;min-width:10em}
+  #airHint{display:none!important}
+}

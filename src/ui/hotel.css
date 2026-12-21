@@ -1,0 +1,42 @@
+/* Permanent keys and in-room choices use native buttons in a modal.
+   Keep the room in view on wide displays. */
+body:has(#orlaMenu[open],#orlaTransit:not([hidden])) #interface{visibility:hidden}
+#orlaMenu{
+  position:fixed;inset:0 4vw 0 auto;box-sizing:border-box;
+  margin:auto 0;max-height:calc(100dvh - 2rem);width:min(25rem,92vw);max-width:none;
+  padding:1.65em;border:1px solid #efc779aa;border-radius:1.25em;
+  background:linear-gradient(146deg,#143e41fa,#0d2029fb 68%);
+  color:#fff2d7;box-shadow:0 1.35em 5em #00161c77;text-align:left;
+  overflow:auto;touch-action:pan-y;font:500 clamp(14px,1.8vmin,19px)/1.38 "Archivo Variable",Arial,sans-serif
+}
+#orlaMenu::backdrop{background:linear-gradient(90deg,#10252916,#06131695)}
+#orlaMenu header{font-size:.83em;font-weight:800;color:#f4c881;letter-spacing:.11em}
+#orlaMenu header::after{content:"";display:inline-block;background:#f4c881;height:1px;width:20%;margin-left:1.23em;vertical-align:middle}
+#orlaMenu h2{font:500 2.14em/1.04 Georgia,serif;text-transform:none;letter-spacing:-.025em;color:inherit;margin:.47em 0 .36em}
+#orlaMenu p{color:#d8e6df;margin:.43em 0 1.24em}
+#orlaMenu div{display:grid;gap:.47em}
+#orlaMenu button{
+  display:flex;justify-content:space-between;align-items:center;gap:.6em;text-align:left;
+  width:100%;min-height:3em;border:1px solid #9bdcc630;border-radius:.56em;
+  padding:.75em .94em;background:#ebfff409;color:#f0eee2;font:720 1em/1.21 "Archivo Variable",Arial,sans-serif
+}
+#orlaMenu small{font-weight:550;color:#a8e4d8;white-space:nowrap;font-size:.84em}
+#orlaMenu #orla-buy{background:#ecc27d;color:#1a3031}
+#orlaMenu #orla-buy small{color:inherit;font-weight:800;font-size:1em}
+#orlaMenu #orla-cancel{border-color:transparent;background:none;color:#f1dcaf}
+#orlaMenu button:hover,#orlaMenu button:focus,#orlaMenu #orla-cancel:focus,#orlaMenu #orla-buy:focus{color:#0b282d;background:#9af1d9;outline:2px solid #f1ce91;outline-offset:1px}
+#orlaMenu button:is(:focus,:hover) small{color:inherit}
+#orlaMenu footer{margin-top:1.22em;text-align:center;font-size:.78em;color:#c8dad3}
+#orlaTransit{position:fixed;display:grid;place-items:center;inset:0;z-index:90;background:#0e2427;color:#efc285;font:2.7em Georgia,serif;letter-spacing:.07em}
+@media (max-height:530px){
+  #orlaMenu{width:min(32rem,92vw);padding:1em;max-height:calc(100dvh - .85rem)}
+  #orlaMenu h2{font-size:1.69em;margin:.23em 0}
+  #orlaMenu p{margin-bottom:.66em}
+  #orlaMenu div{grid-template-columns:1fr 1fr}
+  #orlaMenu button{padding:.52em .81em;min-height:2.86em;flex-wrap:wrap;gap:.23em}
+  #orlaMenu footer{margin-top:.65em}
+}
+@media (max-width:600px){
+  #orlaMenu{inset:0;margin:auto;width:calc(100vw - 2em);padding:1.17em}
+  #orlaMenu div{grid-template-columns:1fr}
+}

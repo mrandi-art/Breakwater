@@ -1,0 +1,52 @@
+#pulseFocus,#pulseDirection,#pulseWarning{position:absolute;left:50%;top:50%;pointer-events:none;transform:translate(-50%,-50%)}
+#pulseFocus{width:44px;height:44px;color:var(--paper);filter:drop-shadow(0 1px 1.4px #081419) drop-shadow(0 0 1px #04080e99)}
+#pulseFocus svg{width:100%;height:100%;transform:scale(calc(1 + .33 * var(--kick,0)));fill:currentColor}
+#pulseFocus path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#pulseFocus .confirm{display:none}
+#pulseFocus.confirm path.confirm{display:block;stroke:var(--gold)}
+#pulseFocus.tag{color:var(--mint)}
+#pulseFocus.empty{color:var(--coral)}
+#pulseFocus>div{display:flex;position:absolute;gap:2px;left:4px;right:4px;bottom:-4px;height:3px;transform:skewX(-17deg)}
+#pulseFocus i{flex:1;background:#1e2a30c7;border-radius:.6px}
+#pulseFocus i.on{background:var(--mint)}
+#pulseDirection{width:clamp(110px,20vh,182px);aspect-ratio:1;color:var(--coral);filter:drop-shadow(0 1px 2px #34181d)}
+#pulseDirection svg{fill:currentColor;stroke:#ffbb85;stroke-width:.55}
+#pulseWarning{top:22%;display:grid;gap:.29em;text-align:center;text-transform:uppercase;font:italic 700 1.08em/1 "Barlow Condensed",sans-serif;letter-spacing:.09em;color:#fff2e2;text-shadow:0 1px 3px #20161c,0 0 6px #231b1afa}
+#pulseWarning span{height:3px;width:5.1em;overflow:hidden;background:#261922c9;border-radius:3px;box-shadow:0 1px 4px #34181d88}
+#pulseWarning i{display:block;width:100%;height:100%;background:var(--coral);transform-origin:left}
+#touch #aimTouch{right:2.9em;bottom:.62em}
+#touch #aimTouch[aria-pressed=true]{background:#164b48de;border-color:var(--mint)}
+#touch #fireTouch{right:1.61em;bottom:4.72em;width:4.4em;height:4.4em;background:#923f34bd;border-color:#ffb09f}
+#touch #fireTouch.held{background:#e07055cb}
+@media(max-width:560px){#pulseWarning{top:28%}}
+
+#equipment,#equipmentStrip{position:fixed;right:var(--pad);background:linear-gradient(112deg,#111d28f5,#0a131bde);border:1px solid #f5fff436;border-radius:.58em;box-shadow:0 3px 16px #0003}
+#equipment{bottom:var(--pad);display:grid;grid-template-columns:3.7em auto 2.85em;column-gap:.72em;align-items:center;min-width:15.3em;padding:.67em .89em .85em;pointer-events:auto;text-transform:uppercase;text-align:left;touch-action:none;overflow:hidden}
+#equipment svg,#equipmentStrip svg{width:100%;display:block;fill:currentColor}
+#equipment span{grid-row:1 / span 2;color:var(--gold)}
+#equipment strong{grid-area:2 / 2;font:italic 700 1.38em/1 "Barlow Condensed";white-space:nowrap;letter-spacing:.012em}
+#equipment small{grid-area:1 / 2;font:700 .76em/1.28 "Barlow Condensed";letter-spacing:.12em;color:#bdd1d9;white-space:pre}
+#equipment b{grid-area:1 / 3 / 3;text-align:right;font:700 1.19em/1 "Barlow Condensed";font-variant-numeric:tabular-nums;white-space:nowrap}
+#equipment::after{position:absolute;content:"";left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(var(--stock));transform-origin:left}
+#equipment.refill::after{background:var(--mint)}
+#equipment.refill b{color:var(--mint)}
+#equipmentStrip{bottom:calc(var(--pad) + 4.85em);display:flex;gap:.15em;padding:.23em}
+#equipmentStrip span{position:relative;width:3.83em;padding:.67em .42em .88em;color:#dfebea;border-radius:.36em}
+#equipmentStrip span.selected{background:var(--gold);color:#192632;text-shadow:none}
+#equipmentStrip i{position:absolute;left:.44em;bottom:.18em;font:700 .82em/1 "Barlow Condensed"}
+#equipmentStrip.pad i{display:none}
+#pulseFocus[data-item=shotgun] svg{transform:scale(calc(1.38 + var(--kick,0) * .55))}
+#pulseFocus:is([data-item=rpg],[data-item=molotov]) svg{color:var(--gold)}
+@media(pointer:coarse),(max-width:720px){
+  #equipment{top:calc(4em + var(--pad));bottom:auto;display:grid;width:7.55em;min-width:0;grid-template-columns:3.24em auto;gap:.27em .4em;padding:.44em .5em .59em}
+  #equipment strong{grid-area:2 / 1 / 3 / 3;white-space:normal;font-size:1.08em;text-align:center}
+  #equipment span{grid-area:1 / 1}
+  #equipment b{grid-area:1 / 2;font-size:1.05em}
+  #equipment small,#equipmentStrip{display:none}
+  #equipment strong::after{content:" ›";color:var(--gold)}
+}
+@media(max-aspect-ratio:4/5) and (max-width:720px){
+  #equipment{position:relative;top:auto;right:auto;margin-top:.35em}
+}
+#pulseWarning.tank{padding:.5em .68em;background:#271716dc;border:1px solid #ff996d94;border-radius:.37em;color:#fff4e2}
+#pulseWarning.tank i{background:#ff9061}

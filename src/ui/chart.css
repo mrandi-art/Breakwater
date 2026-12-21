@@ -1,0 +1,43 @@
+#chart{touch-action:none}
+#chart.zoomed{cursor:grab}
+#chart.dragging{cursor:grabbing!important}
+#chartTools{
+  --size:clamp(34px,2.65em,45px);
+  display:flex;gap:2px;position:absolute;top:10px;right:10px;
+  background:#0a1a22d9;border:1px solid #c9faff47;border-radius:10px;
+  box-shadow:0 2px 8px #10192044;padding:3px
+}
+#pauseMenu #chartTools button{
+  display:grid;place-items:center;padding:0;width:var(--size);height:var(--size);
+  background:transparent;border:none;border-radius:6px;color:#f4fcff;
+  font:500 22px/1 Arial;touch-action:manipulation
+}
+#pauseMenu #chartTools button:hover,#pauseMenu #chartTools button:focus-visible{background:#31525d}
+#pauseMenu #chartTools [aria-disabled=true]{opacity:.42}
+#chartTools svg{width:19px;height:19px;stroke:var(--mint);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#chartHome .world,#chartHome.overview .locate{display:none}
+#chartHome.overview .world{display:block}
+#chartTip{
+  position:absolute;pointer-events:none;padding:.55em .87em;border-radius:6px;
+  background:#0b1920f5;border:1px solid #a0e2da73;box-shadow:0 2px 7px #09192177;
+  font-size:clamp(11px,.86em,15px);font-weight:600;line-height:1.2;color:#fffdf3;
+  max-width:calc(100% - 10px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden
+}
+.mapHelp{max-width:calc(100% - 12px);text-overflow:ellipsis;overflow:hidden}
+@media(max-height:470px),(max-width:520px){
+  #chartTools{--size:32px;top:5px;right:5px;padding:1px;gap:0}
+  .mapHelp{bottom:5px;font-size:10px;padding:5px 8px}
+}
+@media(max-width:519px){
+  #pauseMenu{padding:10px 12px;gap:9px}
+  #pauseMenu header{gap:8px}
+  #pauseMenu header img{width:24px}
+  #pauseMenu header b{font-size:23px}
+  #pauseMenu #resume{padding:8px 10px;white-space:nowrap}
+  .menuContent{grid-template-columns:100%;grid-template-rows:minmax(175px,52%) minmax(0,1fr);gap:10px}
+}
+@media(max-width:519px) and (max-height:460px){
+  .menuContent{grid-template-rows:minmax(175px,68%) minmax(0,1fr)}
+  #pauseMenu aside h1,#pauseMenu #where{display:none}
+  .mapHelp{display:none}
+}

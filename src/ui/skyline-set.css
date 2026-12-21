@@ -1,0 +1,72 @@
+/* Match the two shapes at the gold line, with or without sound. */
+#interface:has(#alta:not([hidden]))>:not(#alta){display:none!important}
+#alta{
+  position:absolute;inset:0;pointer-events:auto;touch-action:none;text-shadow:none;
+  font:650 clamp(14px,2.15vmin,24px)/1.24 "Archivo Variable",Arial,sans-serif;
+  --bell:#73f5d9;--drum:#ffbf79;--pulse:0;--chip:clamp(23px,4.4vmin,46px);
+  --gap:clamp(12px,4vmin,48px);color:#fff1d9;
+  background:linear-gradient(118deg,#260d2112,#110e2200 38%,#110d293b)
+}
+#alta>section{
+  display:flex;flex-direction:column;position:absolute;
+  top:var(--gap);bottom:var(--gap);right:var(--gap);
+  width:min(91vw,22em,56dvh);background:linear-gradient(145deg,#153948fa,#171732f5 57%,#331830fa);
+  border-radius:1.45em;box-shadow:0 1em 4em #13071562;border:1px solid #ffdbaa77;
+  padding:1.24em;overflow:hidden
+}
+#alta nav{display:flex;gap:.65em;position:absolute;left:var(--gap);top:var(--gap)}
+#alta nav button{background:#111d32ec;padding:.7em 1em;border:1px solid #ffdbab83;border-radius:2em;min-height:44px}
+#alta nav button:hover{background:#224354}
+#alta header,#alta footer{display:flex;justify-content:space-between;gap:.3em;align-items:center}
+#alta header span{font:500 1.67em/1.17 Georgia,serif;letter-spacing:-.02em}
+#alta strong{font:italic 900 2em/1 "Barlow Condensed";color:#ffe09c;font-variant-numeric:tabular-nums}
+#alta .elapsed{height:.2em;background:#fff1cf24;margin-top:.88em;overflow:hidden;border-radius:2em}
+#alta .elapsed b{display:block;height:100%;background:linear-gradient(90deg,var(--drum),var(--bell));transform-origin:left}
+#alta .track{
+  flex:1;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,#f79e6407 49.5%,#d8f6ff2b 49.7% 50.3%,#8df3d408 50.5%)
+}
+#alta .runway{position:absolute;inset:0 0 max(calc(var(--chip)*1.33),12%)}
+#alta .runway::after{
+  content:"";position:absolute;inset:auto 0 0;height:2px;background:#fff1ce;
+  opacity:calc(.43 + var(--pulse)*.55);box-shadow:0 0 .66em #ffb4a1
+}
+#alta .D{--tone:var(--drum);--left:25%;--angle:0deg;--radius:50%}
+#alta .B{--tone:var(--bell);--left:75%;--angle:45deg;--radius:13%}
+#alta .runway i,#alta .pads button::before{
+  display:block;box-sizing:border-box;border-radius:var(--radius);
+  background:var(--tone);width:var(--chip);aspect-ratio:1
+}
+#alta .runway i{position:absolute;left:var(--left);top:100%;transform:translate(-50%,-50%) rotate(var(--angle));z-index:2}
+#alta .runway i:not(.note){
+  width:calc(var(--chip)*1.46);background:#151429;border:2px solid var(--tone);
+  box-shadow:0 0 calc(.4em + var(--pulse)*.86em) #ffce984d
+}
+#alta .note{box-shadow:inset 0 0 0 2px #fff8,inset 0 0 0 .4em #1b263529,0 .18em .62em #0714237d}
+#alta .pads{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+#alta .pads button{
+  display:flex;align-items:center;justify-content:center;gap:.55em;
+  min-height:max(3.26em,44px);background:#10162cbf;border:1px solid var(--tone);
+  color:var(--tone);border-radius:.85em;font-weight:780
+}
+#alta .pads button::before{content:"";width:.76em;transform:rotate(var(--angle))}
+#alta .pads button:active{background:#413952}
+#alta kbd{font:700 .85em/1.25 "Archivo Variable",Arial,sans-serif;background:#fcf4de1f;color:#fff4d5;padding:.19em .39em;border-radius:.32em}
+#alta footer{margin-top:1.19em;font-size:.93em;color:#c8d4e6}
+#alta footer b{color:#ffdfa4}
+@media (max-height:540px) and (min-aspect-ratio:1/1){
+  #alta>section{padding:.71em 1em;right:50%;transform:translateX(50%);width:min(31em,55vw);border-radius:1em}
+  #alta header span{font-size:1.35em}
+  #alta .elapsed{margin-top:.47em}
+  #alta footer{margin-top:.63em}
+  #alta nav{flex-direction:column}
+}
+@media (max-aspect-ratio:1/1){
+  #alta>section{top:max(24dvh,5.4em);right:50%;transform:translateX(50%);width:min(93vw,25em);padding:1em}
+  #alta nav{flex-direction:row;width:calc(100% - 2*var(--gap));justify-content:space-between}
+}
+@media (max-width:375px),(max-height:355px) {
+  #alta{font-size:12px;--gap:8px;--chip:19px}
+  #alta .pads button{gap:.3em}
+  #alta nav button{min-height:40px}
+}

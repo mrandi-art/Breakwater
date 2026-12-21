@@ -1,0 +1,69 @@
+#pauseMenu #outfits{display:flex;width:100%;align-items:center;gap:.7em;text-align:left;color:#ffc4a9;margin-top:.52em;background:linear-gradient(105deg,#493439,#262932);border-color:#ff93794a}
+#pauseMenu #outfits:hover{background:#614042}
+#outfits::before{content:"";width:1.5em;height:1.32em;background:currentColor;clip-path:polygon(25% 3%,35% 3%,41% 16%,59% 16%,65% 3%,75% 3%,100% 28%,86% 50%,76% 42%,78% 100%,22% 100%,24% 42%,14% 50%,0% 28%)}
+#outfits::after{content:"›";margin-left:auto;font-size:1.37em;line-height:.87}
+#outfitPanel{
+  position:fixed;inset:0;margin:auto;padding:0;width:min(48em,94vw);height:min(34em,91dvh);
+  max-width:none;max-height:96dvh;border:1px solid #92afa578;border-radius:1.25em;overflow:hidden;
+  color:var(--paper);background:linear-gradient(153deg,#103945,#12202a 74%);
+  font:530 clamp(14px,1.95vmin,19px)/1.2 "Archivo Variable",Arial,sans-serif;
+  box-shadow:0 1.1em 5em #0007
+}
+#outfitPanel::backdrop{background:#050e18da}
+#outfitPanel[open]{display:grid;grid-template-columns:43% 57%}
+#outfitPanel button{border-radius:.62em;padding:.78em .86em;border:1px solid #ffffff35;font-weight:700;background:#b3e8e514}
+#outfitPanel button:hover{background-color:#b5efe22b}
+#outfitPanel button:focus-visible,#outfitPanel button:focus{outline:.14em solid white;outline-offset:1px}
+#outfitPanel .fitting{display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 22% 10%,#ffefbf,transparent 56%),linear-gradient(169deg,#90e0d5,#59a9ba 59%,#2e7283 84%,#245761);min-height:0;min-width:0}
+#outfitPanel .figure{position:relative;flex:1}
+#outfitPanel .figure span{position:absolute;inset:48% 0 auto;text-align:center;color:#0c3546}
+#outfitPanel:not(.detail) .figure::before{content:"";position:absolute;bottom:2%;width:72%;height:8%;left:14%;background:radial-gradient(closest-side,#06252b9e,transparent);transform:rotate(-4deg)}
+#outfitPanel canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;transform:scaleY(-1);touch-action:none;cursor:grab}
+#outfitPanel canvas:active{cursor:grabbing}
+#outfitPanel .outfitViews{display:flex;justify-content:center;gap:.56em;padding:.18em .54em 1.04em}
+#outfitPanel .outfitViews button{background:#0a2a38bd;font-size:.88em;min-width:6em}
+#outfitPanel #outfitZoom[aria-pressed=true]{color:var(--mint)}
+#outfitPanel .rack{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:.9em 2.15em;gap:.9em;overflow:auto;overscroll-behavior:contain}
+#outfitPanel header{display:block}
+#outfitPanel h2{font:italic 900 3.14em/1.18 "Barlow Condensed",sans-serif;margin:.12em 0 0}
+#outfitPanel small{font-size:.78em;font-weight:780;letter-spacing:.18em;color:var(--gold)}
+#outfitPanel section>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:.25em;margin-bottom:.83em}
+#outfitPanel h3{font-size:.88em;font-weight:690;color:#acc8cc;text-transform:uppercase;letter-spacing:.08em;margin:0}
+#outfitPanel section+section{margin-top:1.83em}
+#outfitPanel section span{font-weight:690}
+#outfitPanel .samples{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75em}
+#outfitPanel .samples button{padding:0;width:100%;height:clamp(40px,7.6vmin,4em);position:relative;border:1px solid #ffffff42;background:linear-gradient(125deg,transparent 57%,var(--thread) 58% 65%,transparent 66% 69%,var(--thread) 70% 73%,transparent 74%),linear-gradient(#ffffff11,#00000019),var(--base)}
+#outfitPanel .samples button[aria-pressed=true]::before{content:"✓";position:absolute;inset:0;display:grid;place-items:center;margin:auto;background:#07242dee;color:var(--mint);width:1.66em;height:1.66em;border-radius:100%;font-weight:900}
+#outfitPanel .outfitActions{display:flex;gap:.72em}
+#outfitPanel #outfitApply{background:var(--mint);color:#102c32;flex:1}
+@media(max-height:525px){
+  #outfitPanel{height:96dvh}
+  #outfitPanel .rack{padding:.52em 1.18em;gap:.35em}
+  #outfitPanel section+section{margin-top:.85em}
+  #outfitPanel section>div:first-child{margin-bottom:.41em}
+  #outfitPanel small{display:none}
+  #outfitPanel h2{font-size:2.13em}
+  #outfitPanel .outfitViews{padding-bottom:.64em}
+}
+@media(max-width:540px) and (orientation:portrait){
+  #outfitPanel[open]{display:grid;grid-template-columns:100%;grid-template-rows:1fr min(19.4em,51dvh);height:min(54em,94dvh)}
+  #outfitPanel .fitting{flex-direction:row;justify-content:center}
+  #outfitPanel .figure{margin-right:22%;max-width:20em}
+  #outfitPanel .outfitViews{flex-direction:column;position:absolute;bottom:0;right:.2em}
+  #outfitPanel .rack{padding:.46em 1.2em;gap:.42em}
+  #outfitPanel small{display:none}
+  #outfitPanel h2{font-size:2em}
+  #outfitPanel section+section{margin-top:.7em}
+  #outfitPanel .samples button{height:41px}
+  #outfitPanel section>div:first-child{margin-bottom:.45em}
+}
+@media(max-width:480px) and (orientation:landscape),(max-height:410px) and (max-width:410px){
+  #outfitPanel[open]{grid-template-columns:36% 64%;grid-template-rows:100%}
+  #outfitPanel .fitting{flex-direction:column}
+  #outfitPanel .figure{margin-right:0}
+  #outfitPanel .outfitViews{position:static;flex-direction:column;gap:.28em}
+  #outfitPanel .outfitViews button{padding:.44em}
+  #outfitPanel .samples{gap:.47em}
+  #outfitPanel .rack{padding:.48em .78em}
+  #outfitPanel .outfitActions button{font-size:.85em;padding:.77em .5em}
+}

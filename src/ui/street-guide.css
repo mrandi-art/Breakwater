@@ -1,0 +1,50 @@
+#pauseMenu #streetGuide{
+  display:flex;align-items:center;gap:.7em;width:100%;margin-top:.6em;
+  color:var(--mint);background:linear-gradient(108deg,#174141,#1c353f);border-color:#7bdfc247
+}
+#streetGuide::before{content:"";width:1.25em;height:1em;border:1.6px solid;border-radius:.18em;background:linear-gradient(90deg,transparent 46%,currentColor 46% 54%,transparent 54%)}
+#streetGuide::after{content:"›";margin-left:auto;font-size:1.37em;line-height:.87}
+#pauseMenu #streetGuide:hover{background:#265455}
+#streetBook{
+  position:fixed;inset:0;margin:auto;width:min(41em,94vw);max-width:none;
+  max-height:94dvh;padding:1.55em;overflow:hidden;border:1px solid #7ab7ad77;border-radius:1.22em;
+  font:520 clamp(14px,1.85vmin,19px)/1.34 "Archivo Variable",Arial,sans-serif;
+  background:linear-gradient(132deg,#10353d,#12212c 58%);color:var(--paper);box-shadow:0 1.3em 5em #081017aa;
+}
+#streetBook[open]{display:flex;flex-direction:column}
+#streetBook::backdrop{background:#03131bd4}
+#streetBook .bookHead{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+#streetBook .bookHead small{font-weight:780;color:var(--gold);font-size:.74em}
+#streetBook h2{font:italic 900 2.5em/1.08 "Barlow Condensed";margin:.07em 0 0}
+#streetBook button{font-weight:690;min-height:42px;border-radius:.65em}
+#streetBook button:focus-visible,#streetBook button:focus{outline:2px solid var(--paper);outline-offset:-3px}
+#bookBack{font-size:.87em;padding:.55em .95em;background:#ffffff12;border:1px solid #ffffff30}
+#streetBook nav{display:grid;gap:.45em;grid-template-columns:repeat(4,1fr);margin:1.14em 0 .38em}
+#streetBook nav button{background:#7fb7c315}
+#streetBook nav button[aria-pressed=true]{background:var(--mint);color:#0b2631}
+#streetBook section{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding-right:.3em;scrollbar-color:#699395 transparent}
+#streetBook p{font-size:.93em;margin:.75em 0 1.14em;color:#d7e6e2}
+#streetBook .bookRow{
+  color:inherit;display:flex;align-items:center;width:100%;gap:.92em;text-align:left;
+  border-top:1px solid #ffffff1f;padding:.8em .58em;font-weight:510
+}
+#streetBook button.bookRow{background:#d8ffe908;border:1px solid #adf9e128;margin:.46em 0 0}
+#streetBook button.bookRow:hover,#streetBook .selected{background:#71dbbb17;border-radius:.65em}
+#streetBook .bookRow b{display:grid;place-items:center;flex:none;background:#091e29;border:1px solid #ffca7461;color:var(--gold);width:2.58em;height:2.58em;border-radius:.66em;font-size:.95em}
+#streetBook .selected b{background:var(--gold);color:#19242b}
+#streetBook .bookRow span{display:block;color:#b7cecf;font-size:.89em;line-height:1.34;margin-top:.15em}
+#streetBook .bookRow small{margin-left:auto;white-space:nowrap;font-weight:700;color:var(--mint)}
+@media(max-width:540px),(max-height:510px){
+  #streetBook{padding:1em;max-height:96dvh}
+  #streetBook h2{font-size:2em}
+  #streetBook .bookHead small{display:none}
+  #streetBook nav{margin:.7em 0 .2em;gap:.26em}
+  #streetBook .bookRow{gap:.58em;padding:.68em .38em}
+  #streetBook p{margin:.67em 0}
+}
+@media(max-width:445px){
+  #streetBook .bookRow{align-items:start}
+  #streetBook .bookRow b{width:2.18em;height:2.18em}
+  #streetBook button.bookRow{display:grid;grid-template-columns:auto 1fr}
+  #streetBook .bookRow small{grid-column:2;margin-left:0}
+}
