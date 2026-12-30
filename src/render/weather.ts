@@ -20,6 +20,7 @@ export class Weather {
   dusk = 0
   mirror=new WaterMirror()
   private cheap=false
+  private mobile=matchMedia('(pointer:coarse)').matches
   readonly ocean=new OceanMeshes()
   private dome=new T.SphereGeometry(1,48,24)
   private smallDome=new T.SphereGeometry(1,28,14)
@@ -76,7 +77,7 @@ export class Weather {
   update(g: Game,camera:T.Camera) {
     const {x,z}=camera.position
     const distance=min(x-WEST_SHORE,EAST_SHORE-x,z-NORTH_SHORE,SOUTH_SHORE-z,max(CHANNEL_W-x,x-CHANNEL_E))
-    this.water.geometry=this.ocean.choose(x,z,distance,this.cheap)
+    this.water.geometry=this.ocean.choose(x,z,distance,this.cheap||this.mobile)
     const a=(g.clock-6)*PI/12
     const alt=sin(a)
     const day=smooth(-.18,.18,alt)
@@ -126,6 +127,6 @@ export class Weather {
       focus.addScaledVector(up,Math.round(v/step)*step-v)
     }
     light.multiplyScalar(157).add(focus)
-    this.rain.update(g,camera,this.night,this.cheap)
+    this.rain.update(g,camera,this.night,this.cheap||this.mobile)
   }
 }

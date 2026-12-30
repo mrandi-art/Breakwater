@@ -208,6 +208,7 @@ export class GroundCover{
   private scale=new T.Vector3()
   private tint=new T.Color()
   private visible:Plot[]=[]
+  private mobile=matchMedia('(pointer:coarse)').matches
   private step=new T.Vector4()
   private track=new T.Vector3()
   constructor(city:City,m:Materials){
@@ -233,7 +234,7 @@ export class GroundCover{
     this.track.set(sin(p.h),-cos(p.h),ride?(ride.model.length-ride.model.width)*.5:0)
     const {lawn,oats,grate}=this.meshes
     lawn.count=oats.count=grate.count=0
-    const reach=q.cheap?14:q.level==='performance'?23:q.level==='balanced'?36:46
+    const reach=q.cheap?14:q.level==='performance'?(this.mobile?18:23):q.level==='balanced'?36:46
     const close=reach*.51
     const beds=this.beds.query(p.x,p.z,reach*2,reach*2,this.visible)
     for(const b of beds){
