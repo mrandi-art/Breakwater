@@ -22,7 +22,10 @@ export interface QualitySettings {
 }
 const table:Record<Quality,QualitySettings>={
   economy:{resolution:520,shadowSize:0,detailRadius:70,treeNear:27,treeFar:152,carNear:7,carFar:108,peopleFar:46,skyline:253,filter:1,reflection:30},
-  performance:{resolution:1024,shadowSize:1024,detailRadius:94,treeNear:45,treeFar:212,carNear:11,carFar:141,peopleFar:76,skyline:380,filter:2,reflection:66},
+  // 1600px maximum drawing-buffer dimension targets the phone's native
+  // 1600x720 landscape panel. Existing distance-based building/tree LOD
+  // keeps distant geometry cheaper; FrameBudget can still step down if needed.
+  performance:{resolution:1600,shadowSize:1024,detailRadius:94,treeNear:45,treeFar:212,carNear:11,carFar:141,peopleFar:76,skyline:380,filter:2,reflection:66},
   balanced:{resolution:1550,shadowSize:1536,detailRadius:126,treeNear:64,treeFar:273,carNear:15,carFar:174,peopleFar:96,skyline:501,filter:4,reflection:42},
   cinematic:{resolution:2240,shadowSize:2048,detailRadius:166,treeNear:86,treeFar:340,carNear:20,carFar:210,peopleFar:135,skyline:650,filter:8,reflection:22},
 }

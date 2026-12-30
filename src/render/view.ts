@@ -159,7 +159,10 @@ export class WorldView {
   }
   resize() {
     const w=window.innerWidth,h=window.innerHeight
-    const ratio=min(window.devicePixelRatio||1,1.55,this.quality.settings.resolution/max(w,h))
+    // Performance preset targets a 1600px-wide / 720px-tall drawing buffer
+    // in landscape. Respect the browser DPR, but never render above that cap.
+    // FrameBudget's pixelScale remains an emergency downscale on slow devices.
+    const ratio=min(window.devicePixelRatio||1,this.quality.settings.resolution/max(w,h))
     this.renderer.setPixelRatio(ratio*this.pixelScale*this.quality.budget.scale)
     this.renderer.setSize(w,h,false)
     this.finish.resize(this.quality.level)
