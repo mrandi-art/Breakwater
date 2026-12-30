@@ -118,12 +118,12 @@ export class QualityControl {
     this.budget.reset()
   }
   samples(dt:number) {
-    // Keep the mobile performance preset at its native-resolution target.
-    // Mobile GPU load is reduced through cheaper shadows, shorter LOD ranges,
-    // and lower texture filtering rather than dynamic resolution scaling.
-    if(this.preference!=='auto'||this.software||matchMedia('(pointer:coarse)').matches)return
+    // Auto quality also adapts the mobile drawing buffer when sustained frame
+    // times are slow. CSS/UI stay at native size; only the 3D render buffer scales.
+    if(this.preference!=='auto'||this.software)return
     const i=qualityNames.indexOf(this.level)
-    const action=this.budget.sample(dt,i>0)
+    const mobile=matchMedia('(pointer:coarse)').matches
+    const action=this.budget.sample(dt,i>0 && (!mobile || this.level==='performance'))
     if(action==='preset')this.switch(qualityNames[i-1])
     return action
   }
