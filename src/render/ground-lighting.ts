@@ -153,10 +153,17 @@ export class GroundLighting {
  * the framebuffer being drawn. Ground materials are excluded for the reflection pass. */
 export class RoadMirror {
   target=new T.WebGLRenderTarget(512,288,{type:T.HalfFloatType,minFilter:T.LinearFilter,depthBuffer:true})
+  private lastMobileRender=0
   camera=new T.PerspectiveCamera()
   private point=new T.Vector3()
   private dimensions=new T.Vector2()
   render(renderer:T.WebGLRenderer,scene:T.Scene,view:T.PerspectiveCamera,ground:T.Group,skip:T.Object3D[],light:GroundLighting,wet:number) {
+    const mobile=matchMedia('(pointer:coarse)').matches
+    const now=performance.now()
+    // Keep the last road reflection between updates on mobile; rendering a
+    // second mirrored city view every frame is costly on entry-level GPUs.
+    if(mobile&&this.lastMobileRender&&now-this.lastMobileRender<900)return
+    if(mobile)this.lastMobileRender=now
     light.reflectionStrength.value=0
     if(wet<.04 || view.position.y<.06)return
     // Match the viewport in portrait and landscape. On a 1080p display
