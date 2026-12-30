@@ -77,7 +77,7 @@ export class Weather {
   update(g: Game,camera:T.Camera) {
     const {x,z}=camera.position
     const distance=min(x-WEST_SHORE,EAST_SHORE-x,z-NORTH_SHORE,SOUTH_SHORE-z,max(CHANNEL_W-x,x-CHANNEL_E))
-    this.water.geometry=this.ocean.choose(x,z,distance,this.cheap)
+    this.water.geometry=this.ocean.choose(x,z,distance,this.cheap||this.mobile)
     const a=(g.clock-6)*PI/12
     const alt=sin(a)
     const day=smooth(-.18,.18,alt)
