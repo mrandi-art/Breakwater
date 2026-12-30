@@ -73,6 +73,7 @@ export class WorldView {
   lastStorm=-1
   lastTime=-100
   pixelScale=1
+  private mobileShadowFrame=0
   quality:QualityControl
   ground:T.Group
   fixtures:Fixtures
@@ -101,6 +102,8 @@ export class WorldView {
     renderer.setClearColor(0xaacfdd)
     renderer.shadowMap.enabled=true
     renderer.shadowMap.type=T.PCFShadowMap
+    // On mobile, refresh the sun shadow map periodically instead of every frame.
+    renderer.shadowMap.autoUpdate=!matchMedia('(pointer:coarse)').matches
     renderer.toneMapping=T.ACESFilmicToneMapping
     renderer.toneMappingExposure=1.05
     this.m=new Materials(assets)
@@ -292,6 +295,10 @@ export class WorldView {
       if(!burn)this.effects.update(g,this.quality,this.weather.night)
     }
     try{
+      if(this.coarse.matches && this.renderer.shadowMap.enabled){
+        this.mobileShadowFrame++
+        if(this.mobileShadowFrame%4===0)this.renderer.shadowMap.needsUpdate=true
+      }
       if(cabin&&g.ride){
         this.dash??=new DriverDash()
         this.dash.update(g.ride,cabin.frame,this.camera.view,g.mph,this.weather.night,g.rain)
