@@ -118,7 +118,10 @@ export class QualityControl {
     this.budget.reset()
   }
   samples(dt:number) {
-    if(this.preference!=='auto'||this.software)return
+    // Keep the mobile performance preset at its native-resolution target.
+    // Mobile GPU load is reduced through cheaper shadows, shorter LOD ranges,
+    // and lower texture filtering rather than dynamic resolution scaling.
+    if(this.preference!=='auto'||this.software||matchMedia('(pointer:coarse)').matches)return
     const i=qualityNames.indexOf(this.level)
     const action=this.budget.sample(dt,i>0)
     if(action==='preset')this.switch(qualityNames[i-1])
