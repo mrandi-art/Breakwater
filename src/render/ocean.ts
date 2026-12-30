@@ -304,7 +304,7 @@ export class WaterMirror {
     m.projectionMatrixInverse.copy(m.projectionMatrix).invert()
     const prev=renderer.getRenderTarget(),auto=renderer.shadowMap.autoUpdate
     const visible=skip.map(o=>o.visible)
-    const width=q.level==='performance'?384:q.level==='balanced'?592:864
+    const width=q.level==='performance'?(matchMedia('(pointer:coarse)').matches?256:384):q.level==='balanced'?592:864
     this.target.setSize(width,Math.round(width/m.aspect))
     for(const o of skip)o.visible=false
     this.map.value=null
