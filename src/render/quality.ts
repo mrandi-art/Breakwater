@@ -97,7 +97,7 @@ export class QualityControl {
   constructor(renderer:T.WebGLRenderer) {
     const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info')
     this.software=!!ext&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))
-    this.automatic=this.software?'economy':matchMedia('(pointer:coarse)').matches?'balanced':'cinematic'
+    this.automatic=this.software?'economy':matchMedia('(pointer:coarse)').matches?'performance':'cinematic'
     this.standby=this.software&&this.preference==='auto'
     this.level=this.preference==='auto'?this.automatic:this.preference
     // No shader variant switch when a software-rendered player starts moving.
