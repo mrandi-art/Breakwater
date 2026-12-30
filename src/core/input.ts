@@ -175,6 +175,7 @@ export class Controls {
         const dx=e.clientX-a.x,dy=e.clientY-a.y
         const scale=max(1,hypot(dx,dy)/35)
         this.axisX=dx/scale/35;this.axisY=-dy/scale/35
+        if(document.getElementById('interface')?.classList.contains('driving'))stick.style.setProperty('--wheel-angle',(this.axisX*125)+'deg')
         knob.style.transform='translate('+dx/scale+'px,'+dy/scale+'px)'
       }
       stick.onpointerdown=e=>{
@@ -187,7 +188,7 @@ export class Controls {
       stick.onpointermove=move
       stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
         if(e.pointerId!==this.touchMove?.id)return
-        this.axisX=this.axisY=0;this.touchMove=null;knob.style.transform=''
+        this.axisX=this.axisY=0;this.touchMove=null;knob.style.transform='';stick.style.removeProperty('--wheel-angle')
       }
     }
   }
