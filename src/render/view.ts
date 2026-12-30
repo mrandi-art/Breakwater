@@ -133,7 +133,8 @@ export class WorldView {
     this.scene.add(this.fixtures.root,this.glows.mesh,this.market.root,this.yard.root)
     this.ground=makeTerrain(game.city,this.m,courtTexture())
     this.scene.add(this.ground,this.buildings.root,this.trees.root,this.cars.root,this.people.root,this.contacts.mesh)
-    this.cube=new T.CubeCamera(.37,154,new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}))
+    const mobile=matchMedia('(pointer:coarse)').matches
+    this.cube=new T.CubeCamera(.37,154,new T.WebGLCubeRenderTarget(mobile?64:128,{type:T.HalfFloatType,generateMipmaps:!mobile,minFilter:mobile?T.LinearFilter:T.LinearMipmapLinearFilter}))
     this.applySettings()
   }
   applySettings(pref?:Preference) {
@@ -273,7 +274,7 @@ export class WorldView {
     this.contacts.finish()
     this.effects.root.visible=false
     this.weather.mirror.blend.value=0
-    if(outdoors&&(!this.m.env.value||abs(this.lastSky-g.clock)>1||abs(this.lastStorm-g.rain)>.3||distSq(g.p,this.lastCube)>sq(this.quality.settings.reflection)&&g.time-this.lastTime>.6)) this.refreshReflections()
+    if(outdoors&&(!this.m.env.value||((abs(this.lastSky-g.clock)>1||abs(this.lastStorm-g.rain)>.3||distSq(g.p,this.lastCube)>sq(this.quality.settings.reflection)&&g.time-this.lastTime>.6)&&(!this.coarse.matches||g.time-this.lastTime>2.5)))) this.refreshReflections()
     if(outdoors)this.glows.update(g,this.quality,this.weather.night,this.camera.view)
     else this.glows.mesh.visible=false
     this.lighting.update(g,this.quality.cheap)
