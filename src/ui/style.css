@@ -81,18 +81,18 @@ aside p{color:#c9d0ce;margin:.61em 0 1.32em;font-size:.91em}
   :root{--pad:clamp(11px,2.8vmin,24px);--ui:clamp(11px,1.9vmin,15px)}
   #pauseMenu #citySettings button{min-height:44px;padding-inline:.56em}
   #touch{display:block}
-  #touch button,#stick{pointer-events:auto;touch-action:none;position:absolute;width:3.75em;height:3.75em;display:grid;place-items:center;background:#0b161983;border:1px solid #ffffff82;border-radius:50%;font-size:1.12em;font-weight:740}
-  #stick{width:7.5em;height:7.5em;bottom:3.1em;left:2.05em}
-  #stick i{display:block;width:40%;height:40%;border-radius:50%;background:#ffffff58;border:1px solid #ffffffb0}
-  #gas,#sprint{right:2em;bottom:4.8em}
-  #touch #gas{width:4.7em;height:4.7em;background:#174c43bd}
-  #reverse{right:2.9em;bottom:.62em}
-  #brake{right:7.05em;bottom:2.26em}
+  #touch button,#stick{pointer-events:auto;touch-action:none;position:absolute;width:4.25em;height:4.25em;min-width:46px;min-height:46px;display:grid;place-items:center;background:#0b1619b8;border:1px solid #ffffff9c;border-radius:50%;font-size:1.05em;font-weight:760;line-height:1.05;text-align:center;box-shadow:0 2px 9px #0005;backdrop-filter:blur(5px)}
+  #stick{width:8.2em;height:8.2em;min-width:82px;min-height:82px;bottom:3.15em;left:1.55em;border-radius:50%;background:radial-gradient(circle,#ffffff20 0 34%,#0b1619a8 36% 100%)}
+  #stick i{display:block;width:42%;height:42%;border-radius:50%;background:#ffffff70;border:1px solid #ffffffd0;box-shadow:0 2px 8px #0008}
+  #gas,#sprint{right:1.65em;bottom:4.75em}
+  #touch #gas{width:5em;height:5em;background:#176b58e8;border-color:#b7ffe8}
+  #reverse{right:1.65em;bottom:.72em;width:4.65em;height:4.65em}
+  #brake{right:7.1em;bottom:1.05em;width:4.65em;height:4.65em;background:#713b35d9}
   #enter{right:7.65em;bottom:6.8em}
   #touch #pause,#touch #cameraMode{top:var(--pad);width:2.95em;height:2.95em}
   #touch #pause{right:var(--pad)}
   #touch #cameraMode{right:calc(var(--pad) + 3.52em)}
-  #touch button.held{background:#93ffe18c}
+  #touch button.held{background:#93ffe1b8;color:#10201f;transform:scale(.96)}
   #touch #rearView{border:0;background:none;border-radius:.65em}
   #touch #rearView.held{background:var(--shade);color:var(--mint);box-shadow:inset 0 0 0 1px #88f3cc7a}
   #touch #rearView.held::after{content:"Looking back";font-size:.9em}
