@@ -64,6 +64,8 @@ jobs:
           EOF
           npx cap add android
           npx cap sync android
+          # Lock the native Android activity to landscape, like a mobile racing game.
+          sed -i '/<activity /s/<activity /<activity android:screenOrientation="landscape" /' android/app/src/main/AndroidManifest.xml
 
       - name: Build debug APK
         working-directory: android
