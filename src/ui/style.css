@@ -258,3 +258,43 @@ aside p{color:#c9d0ce;margin:.61em 0 1.32em;font-size:.91em}
  }
  #interface.driving #enter{right:12.2em;bottom:1.7em}
 }
+
+/* CarX Street reference layout: directional steering pad + right-side pedals. */
+@media(pointer:coarse),(max-width:720px){
+ #interface.driving #stick{
+   width:8.1em;height:8.1em;left:1.55em;bottom:2.25em;
+   display:grid;place-items:center;border-radius:50%;
+   border:2px solid #ffffff65;
+   background:radial-gradient(circle,#ffffff10 0 47%,#0b1619a8 49% 100%);
+   box-shadow:0 3px 12px #0006;
+ }
+ #interface.driving #stick::before{
+   content:"‹        ›";position:absolute;inset:0;display:flex;align-items:center;justify-content:space-evenly;
+   color:#ffffffd9;font:900 3.5em/1 "Archivo Variable",sans-serif;
+   border:0;background:none;box-shadow:none;transform:none;
+ }
+ #interface.driving #stick::after{display:none}
+ #interface.driving #stick i{display:none}
+ #interface.driving #gas{
+   right:1.1em;bottom:4.35em;width:5.2em;height:9.4em;
+   border-radius:1.1em;background:linear-gradient(145deg,#ffffff38,#101820a8);
+   border:2px solid #ffffff8c;box-shadow:inset 0 1px 0 #ffffff38,0 3px 12px #0007;
+   font-size:0;font-weight:900;
+ }
+ #interface.driving #gas::after{content:"⌃\A⌃";white-space:pre;display:block;font-size:3.3em;line-height:.78;color:#fff;text-shadow:0 2px 5px #0008}
+ #interface.driving #brake{
+   right:7.0em;bottom:1.0em;width:5.2em;height:5.2em;
+   border-radius:1.05em 1.05em 1.55em 1.55em;
+   background:linear-gradient(145deg,#ffffff32,#101820a8);
+   border:2px solid #ffffff70;box-shadow:0 3px 12px #0007;font-size:0;
+ }
+ #interface.driving #brake::after{content:"−";font-size:3.4em;line-height:1;color:#fff}
+ #interface.driving #reverse{
+   right:1.1em;bottom:1.0em;width:5.2em;height:5.2em;
+   border-radius:1.05em 1.05em 1.55em 1.55em;
+   background:linear-gradient(145deg,#ffffff32,#101820a8);
+   border:2px solid #ffffff70;box-shadow:0 3px 12px #0007;font-size:0;
+ }
+ #interface.driving #reverse::after{content:"⌃";font-size:3.3em;line-height:1;color:#fff}
+ #interface.driving #enter{right:13em;bottom:1.35em}
+}
