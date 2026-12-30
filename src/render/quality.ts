@@ -25,13 +25,13 @@ const table:Record<Quality,QualitySettings>={
   // 1600px maximum drawing-buffer dimension targets the phone's native
   // 1600x720 landscape panel. Existing distance-based building/tree LOD
   // keeps distant geometry cheaper; FrameBudget can still step down if needed.
-  performance:{resolution:1600,shadowSize:1024,detailRadius:94,treeNear:45,treeFar:212,carNear:11,carFar:141,peopleFar:76,skyline:380,filter:2,reflection:66},
+  performance:{resolution:1600,shadowSize:512,detailRadius:70,treeNear:32,treeFar:150,carNear:8,carFar:112,peopleFar:55,skyline:300,filter:1,reflection:120},
   balanced:{resolution:1550,shadowSize:1536,detailRadius:126,treeNear:64,treeFar:273,carNear:15,carFar:174,peopleFar:96,skyline:501,filter:4,reflection:42},
   cinematic:{resolution:2240,shadowSize:2048,detailRadius:166,treeNear:86,treeFar:340,carNear:20,carFar:210,peopleFar:135,skyline:650,filter:8,reflection:22},
 }
 export function useAntialiasing() {
   const pref=getPreference()
-  if(pref==='economy')return false
+  if(pref==='economy'||(pref==='auto'&&matchMedia('(pointer:coarse)').matches))return false
   if(pref!=='auto')return true
   // Context creation attributes are immutable. Query this once before creating the renderer.
   const gl=document.createElement('canvas').getContext('webgl2',{powerPreference:'high-performance'})
