@@ -20,6 +20,7 @@ export class Weather {
   dusk = 0
   mirror=new WaterMirror()
   private cheap=false
+  private mobile=matchMedia('(pointer:coarse)').matches
   readonly ocean=new OceanMeshes()
   private dome=new T.SphereGeometry(1,48,24)
   private smallDome=new T.SphereGeometry(1,28,14)
@@ -126,6 +127,6 @@ export class Weather {
       focus.addScaledVector(up,Math.round(v/step)*step-v)
     }
     light.multiplyScalar(157).add(focus)
-    this.rain.update(g,camera,this.night,this.cheap)
+    this.rain.update(g,camera,this.night,this.cheap||this.mobile)
   }
 }
