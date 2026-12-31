@@ -215,6 +215,7 @@ export class HUD {
     const surfing=this.lastSurf=!!this.g.surf.active
     el('interface').classList.toggle('surfing',surfing)
     el('gas').hidden=!d;el('reverse').hidden=!d;el('sprint').hidden=d&&!flying&&!surfing
+    el('steerLeft').hidden=!d;el('steerRight').hidden=!d;el('stick').hidden=d
     put('sprint',surfing?'Boost':flying?'Down':'Run')
     put('brake',flying?'Up':d&&!surfing?'Brake':'Jump');put('enter',d?'Exit':'Enter')
   }

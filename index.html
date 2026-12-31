@@ -71,11 +71,13 @@
       <div id="hints"></div>
       <div id="touch">
         <div id="stick"><i></i></div>
+        <button data-bind="KeyA" id="steerLeft" class="steer" aria-label="Steer left" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button data-bind="KeyD" id="steerRight" class="steer" aria-label="Steer right" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button data-bind="KeyE" id="use" hidden>Use</button>
         <button data-bind="KeyX" id="skip" hidden>Skip</button>
         <button data-bind="KeyF" id="enter">Exit</button>
-        <button data-bind="Space" id="brake">Brake</button>
-        <button data-bind="KeyW" id="gas">Go</button>
+        <button data-bind="Space" id="brake" class="pedal" aria-label="Brake"><span>BRAKE</span></button>
+        <button data-bind="KeyW" id="gas" class="pedal" aria-label="Gas"><span>GAS</span></button>
         <button data-bind="KeyS" id="reverse">Rev</button>
         <button data-bind="ShiftLeft" id="sprint">Run</button>
         <button id="aimTouch" aria-pressed="false" hidden>Aim</button>
